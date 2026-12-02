@@ -39,7 +39,8 @@ public interface IndexOrBuilder extends
 
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -48,7 +49,8 @@ public interface IndexOrBuilder extends
       getDocumentsList();
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -56,7 +58,8 @@ public interface IndexOrBuilder extends
   org.scip_code.scip.Document getDocuments(int index);
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -64,7 +67,8 @@ public interface IndexOrBuilder extends
   int getDocumentsCount();
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -73,12 +77,62 @@ public interface IndexOrBuilder extends
       getDocumentsOrBuilderList();
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
    */
   org.scip_code.scip.DocumentOrBuilder getDocumentsOrBuilder(
+      int index);
+
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  java.util.List<org.scip_code.scip.Document> 
+      getBuildDocumentsList();
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  org.scip_code.scip.Document getBuildDocuments(int index);
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  int getBuildDocumentsCount();
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  java.util.List<? extends org.scip_code.scip.DocumentOrBuilder> 
+      getBuildDocumentsOrBuilderList();
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  org.scip_code.scip.DocumentOrBuilder getBuildDocumentsOrBuilder(
       int index);
 
   /**

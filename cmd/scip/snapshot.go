@@ -16,6 +16,7 @@ type snapshotFlags struct {
 	from              string
 	output            string
 	customProjectRoot string
+	customBuildRoot string
 	strict            bool
 	commentSyntax     string
 }
@@ -43,6 +44,7 @@ along with 'git diff' or equivalent, or you can use the dedicated
 				Value:       "scip-snapshot",
 			},
 			projectRootFlag(&snapshotFlags.customProjectRoot),
+			buildRootFlag(&snapshotFlags.customBuildRoot),
 			&cli.BoolFlag{
 				Name:        "strict",
 				Usage:       "If true, fail fast on errors",
@@ -79,7 +81,7 @@ func snapshotMain(flags snapshotFlags) error {
 			return fmt.Errorf("use --strict=false to ignore this error: %w", err)
 		}
 	}
-	snapshots, err := testutil.FormatSnapshots(index, flags.commentSyntax, symbolFormatter, flags.customProjectRoot)
+	snapshots, err := testutil.FormatSnapshots(index, flags.commentSyntax, symbolFormatter, flags.customProjectRoot, flags.customBuildRoot)
 	if err != nil {
 		return err
 	}

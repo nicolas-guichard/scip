@@ -82,6 +82,41 @@ public interface MetadataOrBuilder extends
 
   /**
    * <pre>
+   * URI-encoded absolute path to the build directory of this index. All
+   * build_documents in this index must appear in a subdirectory of this
+   * directory.
+   * </pre>
+   *
+   * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+   * @return Whether the buildRoot field is set.
+   */
+  boolean hasBuildRoot();
+  /**
+   * <pre>
+   * URI-encoded absolute path to the build directory of this index. All
+   * build_documents in this index must appear in a subdirectory of this
+   * directory.
+   * </pre>
+   *
+   * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+   * @return The buildRoot.
+   */
+  java.lang.String getBuildRoot();
+  /**
+   * <pre>
+   * URI-encoded absolute path to the build directory of this index. All
+   * build_documents in this index must appear in a subdirectory of this
+   * directory.
+   * </pre>
+   *
+   * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+   * @return The bytes for buildRoot.
+   */
+  com.google.protobuf.ByteString
+      getBuildRootBytes();
+
+  /**
+   * <pre>
    * Text encoding of the source files on disk that are referenced from
    * `Document.relative_path`. This value is unrelated to the `Document.text`
    * field, which is a Protobuf string and hence must be UTF-8 encoded.

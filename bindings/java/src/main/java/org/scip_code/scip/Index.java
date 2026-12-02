@@ -38,6 +38,7 @@ private static final long serialVersionUID = 0L;
   }
   private Index() {
     documents_ = java.util.Collections.emptyList();
+    buildDocuments_ = java.util.Collections.emptyList();
     externalSymbols_ = java.util.Collections.emptyList();
   }
 
@@ -103,7 +104,8 @@ private static final long serialVersionUID = 0L;
   private java.util.List<org.scip_code.scip.Document> documents_;
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -114,7 +116,8 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -126,7 +129,8 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -137,7 +141,8 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -148,7 +153,8 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * Documents that belong to this index.
+   * Documents that belong to this index and are relative to
+   * `metadata.project_root`.
    * </pre>
    *
    * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -157,6 +163,72 @@ private static final long serialVersionUID = 0L;
   public org.scip_code.scip.DocumentOrBuilder getDocumentsOrBuilder(
       int index) {
     return documents_.get(index);
+  }
+
+  public static final int BUILD_DOCUMENTS_FIELD_NUMBER = 4;
+  @SuppressWarnings("serial")
+  private java.util.List<org.scip_code.scip.Document> buildDocuments_;
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  @java.lang.Override
+  public java.util.List<org.scip_code.scip.Document> getBuildDocumentsList() {
+    return buildDocuments_;
+  }
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends org.scip_code.scip.DocumentOrBuilder> 
+      getBuildDocumentsOrBuilderList() {
+    return buildDocuments_;
+  }
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  @java.lang.Override
+  public int getBuildDocumentsCount() {
+    return buildDocuments_.size();
+  }
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  @java.lang.Override
+  public org.scip_code.scip.Document getBuildDocuments(int index) {
+    return buildDocuments_.get(index);
+  }
+  /**
+   * <pre>
+   * Documents that belong to this index and are relative to
+   * `metadata.build_root`.
+   * </pre>
+   *
+   * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+   */
+  @java.lang.Override
+  public org.scip_code.scip.DocumentOrBuilder getBuildDocumentsOrBuilder(
+      int index) {
+    return buildDocuments_.get(index);
   }
 
   public static final int EXTERNAL_SYMBOLS_FIELD_NUMBER = 3;
@@ -263,6 +335,9 @@ private static final long serialVersionUID = 0L;
     for (int i = 0; i < externalSymbols_.size(); i++) {
       output.writeMessage(3, externalSymbols_.get(i));
     }
+    for (int i = 0; i < buildDocuments_.size(); i++) {
+      output.writeMessage(4, buildDocuments_.get(i));
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -294,6 +369,15 @@ private static final long serialVersionUID = 0L;
           }
           size += 1 * count;
         }
+
+        {
+          final int count = buildDocuments_.size();
+          for (int i = 0; i < count; i++) {
+            size += com.google.protobuf.CodedOutputStream
+              .computeMessageSizeNoTag(buildDocuments_.get(i));
+          }
+          size += 1 * count;
+        }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -316,6 +400,8 @@ private static final long serialVersionUID = 0L;
     }
     if (!getDocumentsList()
         .equals(other.getDocumentsList())) return false;
+    if (!getBuildDocumentsList()
+        .equals(other.getBuildDocumentsList())) return false;
     if (!getExternalSymbolsList()
         .equals(other.getExternalSymbolsList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
@@ -336,6 +422,10 @@ private static final long serialVersionUID = 0L;
     if (getDocumentsCount() > 0) {
       hash = (37 * hash) + DOCUMENTS_FIELD_NUMBER;
       hash = (53 * hash) + getDocumentsList().hashCode();
+    }
+    if (getBuildDocumentsCount() > 0) {
+      hash = (37 * hash) + BUILD_DOCUMENTS_FIELD_NUMBER;
+      hash = (53 * hash) + getBuildDocumentsList().hashCode();
     }
     if (getExternalSymbolsCount() > 0) {
       hash = (37 * hash) + EXTERNAL_SYMBOLS_FIELD_NUMBER;
@@ -482,6 +572,7 @@ private static final long serialVersionUID = 0L;
               .alwaysUseFieldBuilders) {
         internalGetMetadataFieldBuilder();
         internalGetDocumentsFieldBuilder();
+        internalGetBuildDocumentsFieldBuilder();
         internalGetExternalSymbolsFieldBuilder();
       }
     }
@@ -501,13 +592,20 @@ private static final long serialVersionUID = 0L;
         documentsBuilder_.clear();
       }
       bitField0_ = (bitField0_ & ~0x00000002);
+      if (buildDocumentsBuilder_ == null) {
+        buildDocuments_ = java.util.Collections.emptyList();
+      } else {
+        buildDocuments_ = null;
+        buildDocumentsBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000004);
       if (externalSymbolsBuilder_ == null) {
         externalSymbols_ = java.util.Collections.emptyList();
       } else {
         externalSymbols_ = null;
         externalSymbolsBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000008);
       return this;
     }
 
@@ -550,10 +648,19 @@ private static final long serialVersionUID = 0L;
       } else {
         result.documents_ = documentsBuilder_.build();
       }
-      if (externalSymbolsBuilder_ == null) {
+      if (buildDocumentsBuilder_ == null) {
         if (((bitField0_ & 0x00000004) != 0)) {
-          externalSymbols_ = java.util.Collections.unmodifiableList(externalSymbols_);
+          buildDocuments_ = java.util.Collections.unmodifiableList(buildDocuments_);
           bitField0_ = (bitField0_ & ~0x00000004);
+        }
+        result.buildDocuments_ = buildDocuments_;
+      } else {
+        result.buildDocuments_ = buildDocumentsBuilder_.build();
+      }
+      if (externalSymbolsBuilder_ == null) {
+        if (((bitField0_ & 0x00000008) != 0)) {
+          externalSymbols_ = java.util.Collections.unmodifiableList(externalSymbols_);
+          bitField0_ = (bitField0_ & ~0x00000008);
         }
         result.externalSymbols_ = externalSymbols_;
       } else {
@@ -614,11 +721,37 @@ private static final long serialVersionUID = 0L;
           }
         }
       }
+      if (buildDocumentsBuilder_ == null) {
+        if (!other.buildDocuments_.isEmpty()) {
+          if (buildDocuments_.isEmpty()) {
+            buildDocuments_ = other.buildDocuments_;
+            bitField0_ = (bitField0_ & ~0x00000004);
+          } else {
+            ensureBuildDocumentsIsMutable();
+            buildDocuments_.addAll(other.buildDocuments_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.buildDocuments_.isEmpty()) {
+          if (buildDocumentsBuilder_.isEmpty()) {
+            buildDocumentsBuilder_.dispose();
+            buildDocumentsBuilder_ = null;
+            buildDocuments_ = other.buildDocuments_;
+            bitField0_ = (bitField0_ & ~0x00000004);
+            buildDocumentsBuilder_ = 
+              com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                 internalGetBuildDocumentsFieldBuilder() : null;
+          } else {
+            buildDocumentsBuilder_.addAllMessages(other.buildDocuments_);
+          }
+        }
+      }
       if (externalSymbolsBuilder_ == null) {
         if (!other.externalSymbols_.isEmpty()) {
           if (externalSymbols_.isEmpty()) {
             externalSymbols_ = other.externalSymbols_;
-            bitField0_ = (bitField0_ & ~0x00000004);
+            bitField0_ = (bitField0_ & ~0x00000008);
           } else {
             ensureExternalSymbolsIsMutable();
             externalSymbols_.addAll(other.externalSymbols_);
@@ -631,7 +764,7 @@ private static final long serialVersionUID = 0L;
             externalSymbolsBuilder_.dispose();
             externalSymbolsBuilder_ = null;
             externalSymbols_ = other.externalSymbols_;
-            bitField0_ = (bitField0_ & ~0x00000004);
+            bitField0_ = (bitField0_ & ~0x00000008);
             externalSymbolsBuilder_ = 
               com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
                  internalGetExternalSymbolsFieldBuilder() : null;
@@ -699,6 +832,19 @@ private static final long serialVersionUID = 0L;
               }
               break;
             } // case 26
+            case 34: {
+              org.scip_code.scip.Document m =
+                  input.readMessage(
+                      org.scip_code.scip.Document.parser(),
+                      extensionRegistry);
+              if (buildDocumentsBuilder_ == null) {
+                ensureBuildDocumentsIsMutable();
+                buildDocuments_.add(m);
+              } else {
+                buildDocumentsBuilder_.addMessage(m);
+              }
+              break;
+            } // case 34
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -887,7 +1033,8 @@ private static final long serialVersionUID = 0L;
 
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -901,7 +1048,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -915,7 +1063,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -929,7 +1078,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -950,7 +1100,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -968,7 +1119,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -988,7 +1140,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1009,7 +1162,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1027,7 +1181,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1045,7 +1200,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1064,7 +1220,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1081,7 +1238,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1098,7 +1256,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1109,7 +1268,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1123,7 +1283,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1138,7 +1299,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1149,7 +1311,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1161,7 +1324,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * </pre>
      *
      * <code>repeated .scip.Document documents = 2 [json_name = "documents"];</code>
@@ -1185,12 +1349,342 @@ private static final long serialVersionUID = 0L;
       return documentsBuilder_;
     }
 
+    private java.util.List<org.scip_code.scip.Document> buildDocuments_ =
+      java.util.Collections.emptyList();
+    private void ensureBuildDocumentsIsMutable() {
+      if (!((bitField0_ & 0x00000004) != 0)) {
+        buildDocuments_ = new java.util.ArrayList<org.scip_code.scip.Document>(buildDocuments_);
+        bitField0_ |= 0x00000004;
+       }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+        org.scip_code.scip.Document, org.scip_code.scip.Document.Builder, org.scip_code.scip.DocumentOrBuilder> buildDocumentsBuilder_;
+
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public java.util.List<org.scip_code.scip.Document> getBuildDocumentsList() {
+      if (buildDocumentsBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(buildDocuments_);
+      } else {
+        return buildDocumentsBuilder_.getMessageList();
+      }
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public int getBuildDocumentsCount() {
+      if (buildDocumentsBuilder_ == null) {
+        return buildDocuments_.size();
+      } else {
+        return buildDocumentsBuilder_.getCount();
+      }
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public org.scip_code.scip.Document getBuildDocuments(int index) {
+      if (buildDocumentsBuilder_ == null) {
+        return buildDocuments_.get(index);
+      } else {
+        return buildDocumentsBuilder_.getMessage(index);
+      }
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder setBuildDocuments(
+        int index, org.scip_code.scip.Document value) {
+      if (buildDocumentsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureBuildDocumentsIsMutable();
+        buildDocuments_.set(index, value);
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder setBuildDocuments(
+        int index, org.scip_code.scip.Document.Builder builderForValue) {
+      if (buildDocumentsBuilder_ == null) {
+        ensureBuildDocumentsIsMutable();
+        buildDocuments_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder addBuildDocuments(org.scip_code.scip.Document value) {
+      if (buildDocumentsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureBuildDocumentsIsMutable();
+        buildDocuments_.add(value);
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.addMessage(value);
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder addBuildDocuments(
+        int index, org.scip_code.scip.Document value) {
+      if (buildDocumentsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureBuildDocumentsIsMutable();
+        buildDocuments_.add(index, value);
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder addBuildDocuments(
+        org.scip_code.scip.Document.Builder builderForValue) {
+      if (buildDocumentsBuilder_ == null) {
+        ensureBuildDocumentsIsMutable();
+        buildDocuments_.add(builderForValue.build());
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder addBuildDocuments(
+        int index, org.scip_code.scip.Document.Builder builderForValue) {
+      if (buildDocumentsBuilder_ == null) {
+        ensureBuildDocumentsIsMutable();
+        buildDocuments_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder addAllBuildDocuments(
+        java.lang.Iterable<? extends org.scip_code.scip.Document> values) {
+      if (buildDocumentsBuilder_ == null) {
+        ensureBuildDocumentsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, buildDocuments_);
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder clearBuildDocuments() {
+      if (buildDocumentsBuilder_ == null) {
+        buildDocuments_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.clear();
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public Builder removeBuildDocuments(int index) {
+      if (buildDocumentsBuilder_ == null) {
+        ensureBuildDocumentsIsMutable();
+        buildDocuments_.remove(index);
+        onChanged();
+      } else {
+        buildDocumentsBuilder_.remove(index);
+      }
+      return this;
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public org.scip_code.scip.Document.Builder getBuildDocumentsBuilder(
+        int index) {
+      return internalGetBuildDocumentsFieldBuilder().getBuilder(index);
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public org.scip_code.scip.DocumentOrBuilder getBuildDocumentsOrBuilder(
+        int index) {
+      if (buildDocumentsBuilder_ == null) {
+        return buildDocuments_.get(index);  } else {
+        return buildDocumentsBuilder_.getMessageOrBuilder(index);
+      }
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public java.util.List<? extends org.scip_code.scip.DocumentOrBuilder> 
+         getBuildDocumentsOrBuilderList() {
+      if (buildDocumentsBuilder_ != null) {
+        return buildDocumentsBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(buildDocuments_);
+      }
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public org.scip_code.scip.Document.Builder addBuildDocumentsBuilder() {
+      return internalGetBuildDocumentsFieldBuilder().addBuilder(
+          org.scip_code.scip.Document.getDefaultInstance());
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public org.scip_code.scip.Document.Builder addBuildDocumentsBuilder(
+        int index) {
+      return internalGetBuildDocumentsFieldBuilder().addBuilder(
+          index, org.scip_code.scip.Document.getDefaultInstance());
+    }
+    /**
+     * <pre>
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * </pre>
+     *
+     * <code>repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];</code>
+     */
+    public java.util.List<org.scip_code.scip.Document.Builder> 
+         getBuildDocumentsBuilderList() {
+      return internalGetBuildDocumentsFieldBuilder().getBuilderList();
+    }
+    private com.google.protobuf.RepeatedFieldBuilder<
+        org.scip_code.scip.Document, org.scip_code.scip.Document.Builder, org.scip_code.scip.DocumentOrBuilder> 
+        internalGetBuildDocumentsFieldBuilder() {
+      if (buildDocumentsBuilder_ == null) {
+        buildDocumentsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+            org.scip_code.scip.Document, org.scip_code.scip.Document.Builder, org.scip_code.scip.DocumentOrBuilder>(
+                buildDocuments_,
+                ((bitField0_ & 0x00000004) != 0),
+                getParentForChildren(),
+                isClean());
+        buildDocuments_ = null;
+      }
+      return buildDocumentsBuilder_;
+    }
+
     private java.util.List<org.scip_code.scip.SymbolInformation> externalSymbols_ =
       java.util.Collections.emptyList();
     private void ensureExternalSymbolsIsMutable() {
-      if (!((bitField0_ & 0x00000004) != 0)) {
+      if (!((bitField0_ & 0x00000008) != 0)) {
         externalSymbols_ = new java.util.ArrayList<org.scip_code.scip.SymbolInformation>(externalSymbols_);
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
        }
     }
 
@@ -1428,7 +1922,7 @@ private static final long serialVersionUID = 0L;
     public Builder clearExternalSymbols() {
       if (externalSymbolsBuilder_ == null) {
         externalSymbols_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000008);
         onChanged();
       } else {
         externalSymbolsBuilder_.clear();
@@ -1561,7 +2055,7 @@ private static final long serialVersionUID = 0L;
         externalSymbolsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
             org.scip_code.scip.SymbolInformation, org.scip_code.scip.SymbolInformation.Builder, org.scip_code.scip.SymbolInformationOrBuilder>(
                 externalSymbols_,
-                ((bitField0_ & 0x00000004) != 0),
+                ((bitField0_ & 0x00000008) != 0),
                 getParentForChildren(),
                 isClean());
         externalSymbols_ = null;

@@ -26,8 +26,12 @@ option java_package = "org.scip_code.scip";
 message Index {
   // Metadata about this index.
   Metadata metadata = 1;
-  // Documents that belong to this index.
+  // Documents that belong to this index and are relative to
+  // `metadata.project_root`.
   repeated Document documents = 2;
+  // Documents that belong to this index and are relative to
+  // `metadata.build_root`.
+  repeated Document build_documents = 4;
   // (optional) Symbols that are referenced from this index but are defined in
   // an external package (a separate `Index` message). Leave this field empty
   // if you assume the external package will get indexed separately. If the
@@ -47,6 +51,10 @@ message Metadata {
   // documents in this index must appear in a subdirectory of this root
   // directory.
   string project_root = 3;
+  // URI-encoded absolute path to the build directory of this index. All
+  // build_documents in this index must appear in a subdirectory of this
+  // directory.
+  optional string build_root = 5;
   // Text encoding of the source files on disk that are referenced from
   // `Document.relative_path`. This value is unrelated to the `Document.text`
   // field, which is a Protobuf string and hence must be UTF-8 encoded.

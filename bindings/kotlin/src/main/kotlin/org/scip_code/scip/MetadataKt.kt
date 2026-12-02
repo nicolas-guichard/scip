@@ -131,6 +131,48 @@ public object MetadataKt {
 
     /**
      * ```
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * ```
+     *
+     * `optional string build_root = 5 [json_name = "buildRoot"];`
+     */
+    public var buildRoot: kotlin.String
+      @kotlin.jvm.JvmName("getBuildRoot")
+        get() = _builder.buildRoot
+      @kotlin.jvm.JvmName("setBuildRoot")
+        set(value) {
+        _builder.buildRoot = value
+      }
+    /**
+     * ```
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * ```
+     *
+     * `optional string build_root = 5 [json_name = "buildRoot"];`
+     */
+    public fun clearBuildRoot() {
+      _builder.clearBuildRoot()
+    }
+    /**
+     * ```
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * ```
+     *
+     * `optional string build_root = 5 [json_name = "buildRoot"];`
+     * @return Whether the buildRoot field is set.
+     */
+    public fun hasBuildRoot(): kotlin.Boolean {
+      return _builder.hasBuildRoot()
+    }
+
+    /**
+     * ```
      * Text encoding of the source files on disk that are referenced from
      * `Document.relative_path`. This value is unrelated to the `Document.text`
      * field, which is a Protobuf string and hence must be UTF-8 encoded.

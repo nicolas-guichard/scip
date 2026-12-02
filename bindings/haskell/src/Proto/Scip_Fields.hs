@@ -33,6 +33,18 @@ arguments ::
    Data.ProtoLens.Field.HasField s "arguments" a) =>
   Lens.Family2.LensLike' f s a
 arguments = Data.ProtoLens.Field.field @"arguments"
+buildDocuments ::
+  forall f s a.
+  (Prelude.Functor f,
+   Data.ProtoLens.Field.HasField s "buildDocuments" a) =>
+  Lens.Family2.LensLike' f s a
+buildDocuments = Data.ProtoLens.Field.field @"buildDocuments"
+buildRoot ::
+  forall f s a.
+  (Prelude.Functor f,
+   Data.ProtoLens.Field.HasField s "buildRoot" a) =>
+  Lens.Family2.LensLike' f s a
+buildRoot = Data.ProtoLens.Field.field @"buildRoot"
 code ::
   forall f s a.
   (Prelude.Functor f, Data.ProtoLens.Field.HasField s "code" a) =>
@@ -148,6 +160,12 @@ manager ::
   (Prelude.Functor f, Data.ProtoLens.Field.HasField s "manager" a) =>
   Lens.Family2.LensLike' f s a
 manager = Data.ProtoLens.Field.field @"manager"
+maybe'buildRoot ::
+  forall f s a.
+  (Prelude.Functor f,
+   Data.ProtoLens.Field.HasField s "maybe'buildRoot" a) =>
+  Lens.Family2.LensLike' f s a
+maybe'buildRoot = Data.ProtoLens.Field.field @"maybe'buildRoot"
 maybe'metadata ::
   forall f s a.
   (Prelude.Functor f,
@@ -394,6 +412,13 @@ vec'arguments ::
    Data.ProtoLens.Field.HasField s "vec'arguments" a) =>
   Lens.Family2.LensLike' f s a
 vec'arguments = Data.ProtoLens.Field.field @"vec'arguments"
+vec'buildDocuments ::
+  forall f s a.
+  (Prelude.Functor f,
+   Data.ProtoLens.Field.HasField s "vec'buildDocuments" a) =>
+  Lens.Family2.LensLike' f s a
+vec'buildDocuments
+  = Data.ProtoLens.Field.field @"vec'buildDocuments"
 vec'descriptors ::
   forall f s a.
   (Prelude.Functor f,

@@ -17,6 +17,7 @@ import (
 type IndexVisitor struct {
 	VisitMetadata       func(ctx context.Context, m *Metadata) error
 	VisitDocument       func(ctx context.Context, d *Document) error
+	VisitBuildDocument  func(ctx context.Context, d *Document) error
 	VisitExternalSymbol func(ctx context.Context, si *SymbolInformation) error
 }
 
@@ -51,7 +52,7 @@ func (pi *IndexVisitor) ParseStreaming(ctx context.Context, r io.Reader) error {
 		}
 		switch fieldNumber {
 		// As per scip.proto, all of Metadata, Document and SymbolInformation are sub-messages
-		case metadataFieldNumber, documentsFieldNumber, externalSymbolsFieldNumber:
+		case metadataFieldNumber, documentsFieldNumber, buildDocumentsFieldNumber, externalSymbolsFieldNumber:
 			if fieldType != protowire.BytesType {
 				return fmt.Errorf("expected LEN type tag for %s", indexFieldName(fieldNumber))
 			}
@@ -100,6 +101,16 @@ func (pi *IndexVisitor) ParseStreaming(ctx context.Context, r io.Reader) error {
 						return err
 					}
 				}
+			} else if fieldNumber == buildDocumentsFieldNumber {
+				if pi.VisitBuildDocument != nil {
+					d := Document{}
+					if err := proto.Unmarshal(dataBuf, &d); err != nil {
+						return fmt.Errorf("failed to read %s: %w", indexFieldName(fieldNumber), err)
+					}
+					if err := pi.VisitBuildDocument(ctx, &d); err != nil {
+						return err
+					}
+				}
 			} else if fieldNumber == externalSymbolsFieldNumber {
 				if pi.VisitExternalSymbol != nil {
 					s := SymbolInformation{}
@@ -124,6 +135,7 @@ func (pi *IndexVisitor) ParseStreaming(ctx context.Context, r io.Reader) error {
 const (
 	metadataFieldNumber        = 1
 	documentsFieldNumber       = 2
+	buildDocumentsFieldNumber  = 4
 	externalSymbolsFieldNumber = 3
 )
 
@@ -160,6 +172,8 @@ func indexFieldName(i protowire.Number) string {
 		return "metadata"
 	} else if i == documentsFieldNumber {
 		return "documents"
+	} else if i == buildDocumentsFieldNumber {
+		return "build_documents"
 	} else if i == externalSymbolsFieldNumber {
 		return "external_symbols"
 	}

@@ -85,7 +85,8 @@ public object IndexKt {
     public class DocumentsProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
     /**
      * ```
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * ```
      *
      * `repeated .scip.Document documents = 2 [json_name = "documents"];`
@@ -97,7 +98,8 @@ public object IndexKt {
       )
     /**
      * ```
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * ```
      *
      * `repeated .scip.Document documents = 2 [json_name = "documents"];`
@@ -110,7 +112,8 @@ public object IndexKt {
     }
     /**
      * ```
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * ```
      *
      * `repeated .scip.Document documents = 2 [json_name = "documents"];`
@@ -124,7 +127,8 @@ public object IndexKt {
     }
     /**
      * ```
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * ```
      *
      * `repeated .scip.Document documents = 2 [json_name = "documents"];`
@@ -137,7 +141,8 @@ public object IndexKt {
     }
     /**
      * ```
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * ```
      *
      * `repeated .scip.Document documents = 2 [json_name = "documents"];`
@@ -151,7 +156,8 @@ public object IndexKt {
     }
     /**
      * ```
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * ```
      *
      * `repeated .scip.Document documents = 2 [json_name = "documents"];`
@@ -165,7 +171,8 @@ public object IndexKt {
     }
     /**
      * ```
-     * Documents that belong to this index.
+     * Documents that belong to this index and are relative to
+     * `metadata.project_root`.
      * ```
      *
      * `repeated .scip.Document documents = 2 [json_name = "documents"];`
@@ -174,6 +181,112 @@ public object IndexKt {
 @kotlin.jvm.JvmName("clearDocuments")
     public fun com.google.protobuf.kotlin.DslList<org.scip_code.scip.Document, DocumentsProxy>.clear() {
       _builder.clearDocuments()
+    }
+
+    /**
+     * An uninstantiable, behaviorless type to represent the field in
+     * generics.
+     */
+    @kotlin.OptIn(com.google.protobuf.kotlin.OnlyForUseByGeneratedProtoCode::class)
+    public class BuildDocumentsProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
+    /**
+     * ```
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * ```
+     *
+     * `repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];`
+     */
+     public val buildDocuments: com.google.protobuf.kotlin.DslList<org.scip_code.scip.Document, BuildDocumentsProxy>
+      @kotlin.jvm.JvmSynthetic
+  get() = com.google.protobuf.kotlin.DslList(
+        _builder.buildDocumentsList
+      )
+    /**
+     * ```
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * ```
+     *
+     * `repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];`
+     * @param value The buildDocuments to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+@kotlin.jvm.JvmName("addBuildDocuments")
+    public fun com.google.protobuf.kotlin.DslList<org.scip_code.scip.Document, BuildDocumentsProxy>.add(value: org.scip_code.scip.Document) {
+      _builder.addBuildDocuments(value)
+    }
+    /**
+     * ```
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * ```
+     *
+     * `repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];`
+     * @param value The buildDocuments to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+@kotlin.jvm.JvmName("plusAssignBuildDocuments")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<org.scip_code.scip.Document, BuildDocumentsProxy>.plusAssign(value: org.scip_code.scip.Document) {
+      add(value)
+    }
+    /**
+     * ```
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * ```
+     *
+     * `repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];`
+     * @param values The buildDocuments to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+@kotlin.jvm.JvmName("addAllBuildDocuments")
+    public fun com.google.protobuf.kotlin.DslList<org.scip_code.scip.Document, BuildDocumentsProxy>.addAll(values: kotlin.collections.Iterable<org.scip_code.scip.Document>) {
+      _builder.addAllBuildDocuments(values)
+    }
+    /**
+     * ```
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * ```
+     *
+     * `repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];`
+     * @param values The buildDocuments to add.
+     */
+    @kotlin.jvm.JvmSynthetic
+@kotlin.jvm.JvmName("plusAssignAllBuildDocuments")
+    @Suppress("NOTHING_TO_INLINE")
+    public inline operator fun com.google.protobuf.kotlin.DslList<org.scip_code.scip.Document, BuildDocumentsProxy>.plusAssign(values: kotlin.collections.Iterable<org.scip_code.scip.Document>) {
+      addAll(values)
+    }
+    /**
+     * ```
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * ```
+     *
+     * `repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];`
+     * @param index The index to set the value at.
+     * @param value The buildDocuments to set.
+     */
+    @kotlin.jvm.JvmSynthetic
+@kotlin.jvm.JvmName("setBuildDocuments")
+    public operator fun com.google.protobuf.kotlin.DslList<org.scip_code.scip.Document, BuildDocumentsProxy>.set(index: kotlin.Int, value: org.scip_code.scip.Document) {
+      _builder.setBuildDocuments(index, value)
+    }
+    /**
+     * ```
+     * Documents that belong to this index and are relative to
+     * `metadata.build_root`.
+     * ```
+     *
+     * `repeated .scip.Document build_documents = 4 [json_name = "buildDocuments"];`
+     */
+    @kotlin.jvm.JvmSynthetic
+@kotlin.jvm.JvmName("clearBuildDocuments")
+    public fun com.google.protobuf.kotlin.DslList<org.scip_code.scip.Document, BuildDocumentsProxy>.clear() {
+      _builder.clearBuildDocuments()
     }
 
     /**

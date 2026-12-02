@@ -85,6 +85,10 @@ func TestDocumentsOnly(t *testing.T) {
 				parsedIndex.Documents = append(parsedIndex.Documents, document)
 				return nil
 			},
+			VisitBuildDocument: func(_ context.Context, document *Document) error {
+				parsedIndex.BuildDocuments = append(parsedIndex.BuildDocuments, document)
+				return nil
+			},
 		}
 
 		indexBytes, err := proto.Marshal(&index)
@@ -97,6 +101,7 @@ func TestDocumentsOnly(t *testing.T) {
 
 		onlyDocumentsIndex := Index{}
 		onlyDocumentsIndex.Documents = index.Documents
+		onlyDocumentsIndex.BuildDocuments = index.BuildDocuments
 
 		checkIndexEqual(t, &onlyDocumentsIndex, &parsedIndex)
 	}
@@ -132,6 +137,10 @@ func parseStreaming(t *testing.T, reader io.Reader) *Index {
 		},
 		VisitDocument: func(_ context.Context, document *Document) error {
 			parsedIndex.Documents = append(parsedIndex.Documents, document)
+			return nil
+		},
+		VisitBuildDocument: func(_ context.Context, document *Document) error {
+			parsedIndex.BuildDocuments = append(parsedIndex.BuildDocuments, document)
 			return nil
 		},
 		VisitExternalSymbol: func(_ context.Context, extSym *SymbolInformation) error {

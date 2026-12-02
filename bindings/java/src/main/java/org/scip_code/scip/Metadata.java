@@ -30,6 +30,7 @@ private static final long serialVersionUID = 0L;
   private Metadata() {
     version_ = 0;
     projectRoot_ = "";
+    buildRoot_ = "";
     textDocumentEncoding_ = 0;
   }
 
@@ -167,6 +168,71 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int BUILD_ROOT_FIELD_NUMBER = 5;
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object buildRoot_ = "";
+  /**
+   * <pre>
+   * URI-encoded absolute path to the build directory of this index. All
+   * build_documents in this index must appear in a subdirectory of this
+   * directory.
+   * </pre>
+   *
+   * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+   * @return Whether the buildRoot field is set.
+   */
+  @java.lang.Override
+  public boolean hasBuildRoot() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+  /**
+   * <pre>
+   * URI-encoded absolute path to the build directory of this index. All
+   * build_documents in this index must appear in a subdirectory of this
+   * directory.
+   * </pre>
+   *
+   * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+   * @return The buildRoot.
+   */
+  @java.lang.Override
+  public java.lang.String getBuildRoot() {
+    java.lang.Object ref = buildRoot_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      buildRoot_ = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * URI-encoded absolute path to the build directory of this index. All
+   * build_documents in this index must appear in a subdirectory of this
+   * directory.
+   * </pre>
+   *
+   * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+   * @return The bytes for buildRoot.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getBuildRootBytes() {
+    java.lang.Object ref = buildRoot_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      buildRoot_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   public static final int TEXT_DOCUMENT_ENCODING_FIELD_NUMBER = 4;
   private int textDocumentEncoding_ = 0;
   /**
@@ -223,6 +289,9 @@ private static final long serialVersionUID = 0L;
     if (textDocumentEncoding_ != org.scip_code.scip.TextEncoding.UnspecifiedTextEncoding.getNumber()) {
       output.writeEnum(4, textDocumentEncoding_);
     }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 5, buildRoot_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -247,6 +316,9 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeEnumSize(4, textDocumentEncoding_);
     }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(5, buildRoot_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -270,6 +342,11 @@ private static final long serialVersionUID = 0L;
     }
     if (!getProjectRoot()
         .equals(other.getProjectRoot())) return false;
+    if (hasBuildRoot() != other.hasBuildRoot()) return false;
+    if (hasBuildRoot()) {
+      if (!getBuildRoot()
+          .equals(other.getBuildRoot())) return false;
+    }
     if (textDocumentEncoding_ != other.textDocumentEncoding_) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
@@ -290,6 +367,10 @@ private static final long serialVersionUID = 0L;
     }
     hash = (37 * hash) + PROJECT_ROOT_FIELD_NUMBER;
     hash = (53 * hash) + getProjectRoot().hashCode();
+    if (hasBuildRoot()) {
+      hash = (37 * hash) + BUILD_ROOT_FIELD_NUMBER;
+      hash = (53 * hash) + getBuildRoot().hashCode();
+    }
     hash = (37 * hash) + TEXT_DOCUMENT_ENCODING_FIELD_NUMBER;
     hash = (53 * hash) + textDocumentEncoding_;
     hash = (29 * hash) + getUnknownFields().hashCode();
@@ -436,6 +517,7 @@ private static final long serialVersionUID = 0L;
         toolInfoBuilder_ = null;
       }
       projectRoot_ = "";
+      buildRoot_ = "";
       textDocumentEncoding_ = 0;
       return this;
     }
@@ -484,6 +566,10 @@ private static final long serialVersionUID = 0L;
         result.projectRoot_ = projectRoot_;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.buildRoot_ = buildRoot_;
+        to_bitField0_ |= 0x00000002;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
         result.textDocumentEncoding_ = textDocumentEncoding_;
       }
       result.bitField0_ |= to_bitField0_;
@@ -510,6 +596,11 @@ private static final long serialVersionUID = 0L;
       if (!other.getProjectRoot().isEmpty()) {
         projectRoot_ = other.projectRoot_;
         bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      if (other.hasBuildRoot()) {
+        buildRoot_ = other.buildRoot_;
+        bitField0_ |= 0x00000008;
         onChanged();
       }
       if (other.textDocumentEncoding_ != 0) {
@@ -560,9 +651,14 @@ private static final long serialVersionUID = 0L;
             } // case 26
             case 32: {
               textDocumentEncoding_ = input.readEnum();
-              bitField0_ |= 0x00000008;
+              bitField0_ |= 0x00000010;
               break;
             } // case 32
+            case 42: {
+              buildRoot_ = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000008;
+              break;
+            } // case 42
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -911,6 +1007,121 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
+    private java.lang.Object buildRoot_ = "";
+    /**
+     * <pre>
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * </pre>
+     *
+     * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+     * @return Whether the buildRoot field is set.
+     */
+    public boolean hasBuildRoot() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+    /**
+     * <pre>
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * </pre>
+     *
+     * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+     * @return The buildRoot.
+     */
+    public java.lang.String getBuildRoot() {
+      java.lang.Object ref = buildRoot_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        buildRoot_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * </pre>
+     *
+     * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+     * @return The bytes for buildRoot.
+     */
+    public com.google.protobuf.ByteString
+        getBuildRootBytes() {
+      java.lang.Object ref = buildRoot_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        buildRoot_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * </pre>
+     *
+     * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+     * @param value The buildRoot to set.
+     * @return This builder for chaining.
+     */
+    public Builder setBuildRoot(
+        java.lang.String value) {
+      if (value == null) { throw new NullPointerException(); }
+      buildRoot_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * </pre>
+     *
+     * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearBuildRoot() {
+      buildRoot_ = getDefaultInstance().getBuildRoot();
+      bitField0_ = (bitField0_ & ~0x00000008);
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * URI-encoded absolute path to the build directory of this index. All
+     * build_documents in this index must appear in a subdirectory of this
+     * directory.
+     * </pre>
+     *
+     * <code>optional string build_root = 5 [json_name = "buildRoot"];</code>
+     * @param value The bytes for buildRoot to set.
+     * @return This builder for chaining.
+     */
+    public Builder setBuildRootBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) { throw new NullPointerException(); }
+      checkByteStringIsUtf8(value);
+      buildRoot_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
     private int textDocumentEncoding_ = 0;
     /**
      * <pre>
@@ -939,7 +1150,7 @@ private static final long serialVersionUID = 0L;
      */
     public Builder setTextDocumentEncodingValue(int value) {
       textDocumentEncoding_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -971,7 +1182,7 @@ private static final long serialVersionUID = 0L;
      */
     public Builder setTextDocumentEncoding(org.scip_code.scip.TextEncoding value) {
       if (value == null) { throw new NullPointerException(); }
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       textDocumentEncoding_ = value.getNumber();
       onChanged();
       return this;
@@ -987,7 +1198,7 @@ private static final long serialVersionUID = 0L;
      * @return This builder for chaining.
      */
     public Builder clearTextDocumentEncoding() {
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000010);
       textDocumentEncoding_ = 0;
       onChanged();
       return this;

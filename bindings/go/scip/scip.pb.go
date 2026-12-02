@@ -1415,8 +1415,12 @@ type Index struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Metadata about this index.
 	Metadata *Metadata `protobuf:"bytes,1,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	// Documents that belong to this index.
+	// Documents that belong to this index and are relative to
+	// `metadata.project_root`.
 	Documents []*Document `protobuf:"bytes,2,rep,name=documents,proto3" json:"documents,omitempty"`
+	// Documents that belong to this index and are relative to
+	// `metadata.build_root`.
+	BuildDocuments []*Document `protobuf:"bytes,4,rep,name=build_documents,json=buildDocuments,proto3" json:"build_documents,omitempty"`
 	// (optional) Symbols that are referenced from this index but are defined in
 	// an external package (a separate `Index` message). Leave this field empty
 	// if you assume the external package will get indexed separately. If the
@@ -1471,6 +1475,13 @@ func (x *Index) GetDocuments() []*Document {
 	return nil
 }
 
+func (x *Index) GetBuildDocuments() []*Document {
+	if x != nil {
+		return x.BuildDocuments
+	}
+	return nil
+}
+
 func (x *Index) GetExternalSymbols() []*SymbolInformation {
 	if x != nil {
 		return x.ExternalSymbols
@@ -1488,6 +1499,10 @@ type Metadata struct {
 	// documents in this index must appear in a subdirectory of this root
 	// directory.
 	ProjectRoot string `protobuf:"bytes,3,opt,name=project_root,json=projectRoot,proto3" json:"project_root,omitempty"`
+	// URI-encoded absolute path to the build directory of this index. All
+	// build_documents in this index must appear in a subdirectory of this
+	// directory.
+	BuildRoot *string `protobuf:"bytes,5,opt,name=build_root,json=buildRoot,proto3,oneof" json:"build_root,omitempty"`
 	// Text encoding of the source files on disk that are referenced from
 	// `Document.relative_path`. This value is unrelated to the `Document.text`
 	// field, which is a Protobuf string and hence must be UTF-8 encoded.
@@ -1543,6 +1558,13 @@ func (x *Metadata) GetToolInfo() *ToolInfo {
 func (x *Metadata) GetProjectRoot() string {
 	if x != nil {
 		return x.ProjectRoot
+	}
+	return ""
+}
+
+func (x *Metadata) GetBuildRoot() string {
+	if x != nil && x.BuildRoot != nil {
+		return *x.BuildRoot
 	}
 	return ""
 }
@@ -2846,16 +2868,20 @@ var File_scip_proto protoreflect.FileDescriptor
 const file_scip_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"scip.proto\x12\x04scip\"\xa5\x01\n" +
+	"scip.proto\x12\x04scip\"\xde\x01\n" +
 	"\x05Index\x12*\n" +
 	"\bmetadata\x18\x01 \x01(\v2\x0e.scip.MetadataR\bmetadata\x12,\n" +
-	"\tdocuments\x18\x02 \x03(\v2\x0e.scip.DocumentR\tdocuments\x12B\n" +
-	"\x10external_symbols\x18\x03 \x03(\v2\x17.scip.SymbolInformationR\x0fexternalSymbols\"\xd5\x01\n" +
+	"\tdocuments\x18\x02 \x03(\v2\x0e.scip.DocumentR\tdocuments\x127\n" +
+	"\x0fbuild_documents\x18\x04 \x03(\v2\x0e.scip.DocumentR\x0ebuildDocuments\x12B\n" +
+	"\x10external_symbols\x18\x03 \x03(\v2\x17.scip.SymbolInformationR\x0fexternalSymbols\"\x88\x02\n" +
 	"\bMetadata\x12/\n" +
 	"\aversion\x18\x01 \x01(\x0e2\x15.scip.ProtocolVersionR\aversion\x12+\n" +
 	"\ttool_info\x18\x02 \x01(\v2\x0e.scip.ToolInfoR\btoolInfo\x12!\n" +
-	"\fproject_root\x18\x03 \x01(\tR\vprojectRoot\x12H\n" +
-	"\x16text_document_encoding\x18\x04 \x01(\x0e2\x12.scip.TextEncodingR\x14textDocumentEncoding\"V\n" +
+	"\fproject_root\x18\x03 \x01(\tR\vprojectRoot\x12\"\n" +
+	"\n" +
+	"build_root\x18\x05 \x01(\tH\x00R\tbuildRoot\x88\x01\x01\x12H\n" +
+	"\x16text_document_encoding\x18\x04 \x01(\x0e2\x12.scip.TextEncodingR\x14textDocumentEncodingB\r\n" +
+	"\v_build_root\"V\n" +
 	"\bToolInfo\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\tR\aversion\x12\x1c\n" +
@@ -3309,33 +3335,34 @@ var file_scip_proto_goTypes = []any{
 var file_scip_proto_depIdxs = []int32{
 	11, // 0: scip.Index.metadata:type_name -> scip.Metadata
 	13, // 1: scip.Index.documents:type_name -> scip.Document
-	18, // 2: scip.Index.external_symbols:type_name -> scip.SymbolInformation
-	0,  // 3: scip.Metadata.version:type_name -> scip.ProtocolVersion
-	12, // 4: scip.Metadata.tool_info:type_name -> scip.ToolInfo
-	1,  // 5: scip.Metadata.text_document_encoding:type_name -> scip.TextEncoding
-	22, // 6: scip.Document.occurrences:type_name -> scip.Occurrence
-	18, // 7: scip.Document.symbols:type_name -> scip.SymbolInformation
-	2,  // 8: scip.Document.position_encoding:type_name -> scip.PositionEncoding
-	15, // 9: scip.Symbol.package:type_name -> scip.Package
-	16, // 10: scip.Symbol.descriptors:type_name -> scip.Descriptor
-	8,  // 11: scip.Descriptor.suffix:type_name -> scip.Descriptor.Suffix
-	22, // 12: scip.Signature.occurrences:type_name -> scip.Occurrence
-	19, // 13: scip.SymbolInformation.relationships:type_name -> scip.Relationship
-	9,  // 14: scip.SymbolInformation.kind:type_name -> scip.SymbolInformation.Kind
-	17, // 15: scip.SymbolInformation.signature_documentation:type_name -> scip.Signature
-	20, // 16: scip.Occurrence.single_line_range:type_name -> scip.SingleLineRange
-	21, // 17: scip.Occurrence.multi_line_range:type_name -> scip.MultiLineRange
-	4,  // 18: scip.Occurrence.syntax_kind:type_name -> scip.SyntaxKind
-	23, // 19: scip.Occurrence.diagnostics:type_name -> scip.Diagnostic
-	20, // 20: scip.Occurrence.single_line_enclosing_range:type_name -> scip.SingleLineRange
-	21, // 21: scip.Occurrence.multi_line_enclosing_range:type_name -> scip.MultiLineRange
-	5,  // 22: scip.Diagnostic.severity:type_name -> scip.Severity
-	6,  // 23: scip.Diagnostic.tags:type_name -> scip.DiagnosticTag
-	24, // [24:24] is the sub-list for method output_type
-	24, // [24:24] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	13, // 2: scip.Index.build_documents:type_name -> scip.Document
+	18, // 3: scip.Index.external_symbols:type_name -> scip.SymbolInformation
+	0,  // 4: scip.Metadata.version:type_name -> scip.ProtocolVersion
+	12, // 5: scip.Metadata.tool_info:type_name -> scip.ToolInfo
+	1,  // 6: scip.Metadata.text_document_encoding:type_name -> scip.TextEncoding
+	22, // 7: scip.Document.occurrences:type_name -> scip.Occurrence
+	18, // 8: scip.Document.symbols:type_name -> scip.SymbolInformation
+	2,  // 9: scip.Document.position_encoding:type_name -> scip.PositionEncoding
+	15, // 10: scip.Symbol.package:type_name -> scip.Package
+	16, // 11: scip.Symbol.descriptors:type_name -> scip.Descriptor
+	8,  // 12: scip.Descriptor.suffix:type_name -> scip.Descriptor.Suffix
+	22, // 13: scip.Signature.occurrences:type_name -> scip.Occurrence
+	19, // 14: scip.SymbolInformation.relationships:type_name -> scip.Relationship
+	9,  // 15: scip.SymbolInformation.kind:type_name -> scip.SymbolInformation.Kind
+	17, // 16: scip.SymbolInformation.signature_documentation:type_name -> scip.Signature
+	20, // 17: scip.Occurrence.single_line_range:type_name -> scip.SingleLineRange
+	21, // 18: scip.Occurrence.multi_line_range:type_name -> scip.MultiLineRange
+	4,  // 19: scip.Occurrence.syntax_kind:type_name -> scip.SyntaxKind
+	23, // 20: scip.Occurrence.diagnostics:type_name -> scip.Diagnostic
+	20, // 21: scip.Occurrence.single_line_enclosing_range:type_name -> scip.SingleLineRange
+	21, // 22: scip.Occurrence.multi_line_enclosing_range:type_name -> scip.MultiLineRange
+	5,  // 23: scip.Diagnostic.severity:type_name -> scip.Severity
+	6,  // 24: scip.Diagnostic.tags:type_name -> scip.DiagnosticTag
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_scip_proto_init() }
@@ -3343,6 +3370,7 @@ func file_scip_proto_init() {
 	if File_scip_proto != nil {
 		return
 	}
+	file_scip_proto_msgTypes[1].OneofWrappers = []any{}
 	file_scip_proto_msgTypes[12].OneofWrappers = []any{
 		(*Occurrence_SingleLineRange)(nil),
 		(*Occurrence_MultiLineRange)(nil),

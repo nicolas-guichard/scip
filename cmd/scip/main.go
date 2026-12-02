@@ -94,3 +94,12 @@ func projectRootFlag(storage *string) *cli.StringFlag {
 		Destination: storage,
 	}
 }
+
+func buildRootFlag(storage *string) *cli.StringFlag {
+	return &cli.StringFlag{
+		Name: "build-root",
+		Usage: "Override build root in the SCIP file. " +
+			"This can be helpful when the SCIP index was created on another computer",
+		Destination: storage,
+	}
+}

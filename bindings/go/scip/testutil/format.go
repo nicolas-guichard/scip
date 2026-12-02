@@ -20,6 +20,7 @@ func FormatSnapshots(
 	commentSyntax string,
 	symbolFormatter scip.SymbolFormatter,
 	customProjectRoot string,
+	customBuildRoot string,
 ) ([]*scip.SourceFile, error) {
 	var result []*scip.SourceFile
 	projectRootUrl, err := url.Parse(index.Metadata.ProjectRoot)
@@ -41,16 +42,50 @@ func FormatSnapshots(
 	for _, document := range index.Documents {
 		sourceFilePath := filepath.Join(localSourcesRoot, document.RelativePath)
 		snapshot, err := FormatSnapshot(document, commentSyntax, symbolFormatter, sourceFilePath)
+		relativePath := filepath.Join("project_root", document.RelativePath)
 		if err = symbolFormatter.OnError(err); err != nil {
 			documentErrors = errors.Join(
-				documentErrors, fmt.Errorf("%s: %w", document.RelativePath, err))
+				documentErrors, fmt.Errorf("%s: %w", relativePath, err))
 		}
 		sourceFile := scip.NewSourceFile(sourceFilePath,
-			document.RelativePath,
+			relativePath,
 			snapshot,
 		)
 		result = append(result, sourceFile)
 	}
+
+	if index.Metadata.BuildRoot != nil {
+		buildRootUrl, err := url.Parse(*index.Metadata.BuildRoot)
+		if err != nil {
+			return nil, err
+		}
+
+		buildSourcesRoot := buildRootUrl.Path
+		if customBuildRoot != "" {
+			buildSourcesRoot = customBuildRoot
+		} else if _, err := os.Stat(buildSourcesRoot); errors.Is(err, os.ErrNotExist) {
+			cwd, _ := os.Getwd()
+			log.Printf("Build root [%s] doesn't exist, using current working directory [%s] instead. "+
+				"To override this behaviour, use --build-root=<folder> option directly", buildRootUrl.Path, cwd)
+			buildSourcesRoot = cwd
+		}
+
+		for _, document := range index.BuildDocuments {
+			sourceFilePath := filepath.Join(buildSourcesRoot, document.RelativePath)
+			snapshot, err := FormatSnapshot(document, commentSyntax, symbolFormatter, sourceFilePath)
+			relativePath := filepath.Join("build_root", document.RelativePath)
+			if err = symbolFormatter.OnError(err); err != nil {
+				documentErrors = errors.Join(
+					documentErrors, fmt.Errorf("%s: %w", relativePath, err))
+			}
+			sourceFile := scip.NewSourceFile(sourceFilePath,
+				relativePath,
+				snapshot,
+			)
+			result = append(result, sourceFile)
+		}
+	}
+
 	if len(index.ExternalSymbols) > 0 {
 		formatted, err := formatExternalSymbols(index.ExternalSymbols, symbolFormatter)
 		if err = symbolFormatter.OnError(err); err != nil {

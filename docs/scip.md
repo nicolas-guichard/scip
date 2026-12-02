@@ -119,8 +119,10 @@ once in the stream. Other field values may appear in any order.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 |  **metadata** | Metadata | Metadata about this index.
-| repeated **documents** | Document | Documents that belong to this index.
+| repeated **documents** | Document | Documents that belong to this index and are relative to `metadata.project_root`.
+| repeated **build_documents** | Document | Documents that belong to this index and are relative to `metadata.build_root`.
 | repeated **external_symbols** | SymbolInformation | (optional) Symbols that are referenced from this index but are defined in an external package (a separate `Index` message). Leave this field empty if you assume the external package will get indexed separately. If the external package won't get indexed for some reason then you can use this field to provide hover documentation for those external symbols.
+
 
 
 
@@ -144,7 +146,9 @@ function in `IndexVisitor` and update `ParseStreaming`.
 |  **version** | ProtocolVersion | Which version of this protocol was used to generate this index?
 |  **tool_info** | ToolInfo | Information about the tool that produced this index.
 |  **project_root** | string | URI-encoded absolute path to the root directory of this index. All documents in this index must appear in a subdirectory of this root directory.
+| optional **build_root** | string | URI-encoded absolute path to the build directory of this index. All build_documents in this index must appear in a subdirectory of this directory.
 |  **text_document_encoding** | TextEncoding | Text encoding of the source files on disk that are referenced from `Document.relative_path`. This value is unrelated to the `Document.text` field, which is a Protobuf string and hence must be UTF-8 encoded.
+
 
 
 
